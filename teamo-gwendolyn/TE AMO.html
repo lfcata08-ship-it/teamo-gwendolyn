@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Gwendolyn 💘</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1a1a1a, #000);
+      font-family: 'Segoe UI', sans-serif;
+      cursor: pointer;
+    }
+
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 60px;
+      color: pink;
+      text-shadow: 0 0 20px hotpink;
+      animation: pulse 1.5s infinite;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .popup {
+      position: absolute;
+      font-size: 24px;
+      text-shadow: 0 0 10px hotpink;
+      animation: fade 1s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes fade {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-30px); }
+    }
+
+    .rain {
+      position: absolute;
+      top: -50px;
+      font-size: 20px;
+      color: pink; /* 💖 Color rosita para los "TE AMO" */
+      text-shadow: 0 0 10px hotpink;
+      animation: fall 5s linear infinite;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="center">TE AMO GWENDOLYN</div>
+
+  <!-- 🔊 Sonido de latido -->
+  <audio id="latido" src="latido.mp3" preload="auto"></audio>
+
+  <script>
+    const frases = [
+      "Eres mi universo 🌌",
+      "Tu sonrisa ilumina mi mundo 💫",
+      "Contigo todo tiene sentido ❤️",
+      "Siempre tú, siempre nosotros 💍",
+      "Mi corazón late por ti 💓",
+      "Cada clic, un te amo más 💘"
+    ];
+
+    function getRandomColor() {
+      const colors = ['#ff69b4', '#ff1493', '#ff4500', '#00ffff', '#7fff00', '#ffd700', '#00ff7f', '#ff00ff'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    document.body.addEventListener('click', function(e) {
+      // 💓 Reproducir sonido de latido
+      const audio = document.getElementById('latido');
+      audio.currentTime = 0;
+      audio.play();
+
+      // 💬 Frase flotante
+      const popup = document.createElement('div');
+      popup.className = 'popup';
+      popup.textContent = frases[Math.floor(Math.random() * frases.length)];
+      popup.style.left = `${e.clientX}px`;
+      popup.style.top = `${e.clientY}px`;
+      popup.style.color = getRandomColor();
+      document.body.appendChild(popup);
+
+      setTimeout(() => popup.remove(), 1000);
+    });
+
+    // 🌧️ Lluvia de "TE AMO" en rosita
+    setInterval(() => {
+      const drop = document.createElement('div');
+      drop.className = 'rain';
+      drop.textContent = 'TE AMO';
+      drop.style.left = `${Math.random() * window.innerWidth}px`;
+      drop.style.animationDuration = `${3 + Math.random() * 3}s`;
+      document.body.appendChild(drop);
+
+      setTimeout(() => drop.remove(), 6000);
+    }, 300);
+  </script>
+</body>
+</html>
